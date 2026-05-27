@@ -1,0 +1,372 @@
+:root {
+  /* My Brand Colors */
+  --color-primary-dark: #720404;
+  --color-primary-accent: #a10b0b;
+}
+
+/* This makes sure that there aren't white space on the rim */
+body {
+  margin: 0;
+}
+
+/* This is styling (positioning) for the header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  height: 60px;
+  padding: 0 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+  
+header .logo img {
+  height: 90px;
+  width: auto;
+}
+
+/* This is styling for the navigation links on the header */
+#navigation {
+  display: flex;
+  gap: 1rem;
+}
+  
+#navigation a {
+  text-decoration: none;
+  color: black;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-family: "Forum", serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+  
+#navigation a:hover {
+  background-color: var(--color-primary-dark);
+  color: white;
+}
+  
+#navigation a:active {
+  transform: scale(0.95);
+}
+
+/* This is styling for the page hero section of the product page */
+.page-hero {
+  position: relative;
+  min-height: 86.2vh;
+  
+  background-image: url("../img/Pricing-background2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #ffffff;
+  padding: 5em 5rem 1rem;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  flex-direction: column;
+}
+
+/* See contact.css for more info */
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2); /* adjust darkness */
+  z-index: 1;
+}
+  
+.page-hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* This styles the page hero title(s) */
+.page-hero h1 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow:
+  0 0 1px rgba(0, 0, 0, 0.2),
+  0 4px 5px rgba(0, 0, 0, 0.15);
+  font-family: "Forum", serif;
+}
+
+/* Here begins the animation of the page hero title */
+.price-title1, .price-title2 {
+  opacity: 0;
+  display: inline-block;
+}
+
+/* See animation.css for keyframes */
+.price-title1 {
+  animation: fadeInAnimation 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.price-title2 {
+  animation: slideFromRight 1s ease forwards;
+  animation-delay: 1.2s;
+}
+
+
+/* Here begins the styling of the pricing section */
+.pricing-section {
+  padding: 6rem 2rem;
+  background: #f9f9f9;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+/* This animates the pricing section (see pricing.js for more info) */
+.pricing-section.animate {
+  animation: fadeUp 1s ease forwards;
+}
+
+/* This styles the pricing heading */
+.pricing-heading {
+  font-family: "Forum", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 4rem;
+}
+
+/* This styles the pricing container */
+.pricing-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+/* Here begins the styling of the pricing-cards */
+.pricing-card {
+  position: relative;
+  background: white;
+  width: 300px;
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+/* This styles the pricing card text */
+.pricing-card h3 {
+  font-family: "Forum", serif;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.price span {
+  font-size: 1rem;
+  color: #777;
+}
+
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.pricing-card ul li {
+  margin-bottom: 0.6rem;
+  font-family: "Forum", serif;
+}
+
+/* Here begins the styling of the pricing card button */
+.pricing-card button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-accent));
+  color: white;
+  cursor: pointer;
+  font-family: "Forum", serif;
+  transition: transform 0.2s ease;
+}
+
+.pricing-card button:hover {
+  transform: scale(1.05);
+}
+
+/* Here begins the styling of the badge */
+.badge {
+  position: absolute;
+  top: -15px;
+  right: 20px;
+  background: var(--color-primary-dark);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  z-index: 10; 
+}
+
+.badge.popular {
+  background: black;
+}
+
+/* This highlights the primary tier with color brands ofcourse */
+.pricing-card:nth-child(2) {
+  transform: scale(1.08);
+  border: 2px solid var(--color-primary-dark);
+  z-index: 5;
+}
+
+.site-footer {
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-accent));
+  color: white;
+  padding: 3rem 2rem;
+  margin-top: 4rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-container h3 {
+  font-family: "Forum", serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-container p {
+  margin: 0.4rem 0;
+  font-family: "Forum", serif;
+  font-size: 0.95rem;
+}
+
+.footer-right {
+  display: flex;
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+  }
+
+  .footer-right {
+      align-items: center;
+  }
+}
+
+/* Mobile/tablet responsiveness */
+
+@media (max-width: 768px) {
+
+  header {
+      height: 60px;
+      padding: 0 1.5rem;
+  }
+
+  header .logo img {
+      height: 60px;
+  }
+
+  .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+  }
+
+  .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: black;
+      transition: all 0.3s ease;
+  }
+
+  #navigation {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background-color: white;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      z-index: 99;
+  }
+
+  #navigation a {
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid #eee;
+  }
+
+  #navigation.active {
+      max-height: 300px; 
+  }
+
+  .page-hero {
+      padding: 6rem 1.5rem 2rem;
+  }
+
+  .pricing-container {
+      flex-direction: column;
+      gap: 2rem;
+      align-items: center;
+  }
+
+  .page-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .pricing-section {
+      padding: 4rem 1rem;
+  }
+
+  .pricing-card {
+      width: 100%;
+      padding: 2rem 1.5rem;
+  }
+
+  .price {
+      font-size: 1.8rem;
+  }
+
+  .pricing-heading {
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+  }
+}
+

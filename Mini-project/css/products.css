@@ -1,0 +1,343 @@
+:root {
+    /* My Brand Colors */
+    --color-primary-dark: #720404;
+    --color-primary-accent: #a10b0b;
+}
+
+/* This makes sure that there aren't white space on the rim */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* This is styling (positioning) for the header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 2rem; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-sizing: border-box; 
+}
+
+header .logo img {
+    height: 90px; 
+    width: auto;
+}
+
+/* This is styling for the navigation links on the header */
+#navigation {
+    display: flex;
+    gap: 1rem;
+}
+
+#navigation a {
+    text-decoration: none;
+    color: black;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: "Forum", serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#navigation a:hover {
+    background-color: var(--color-primary-dark);
+    color: white;
+}
+
+#navigation a:active {
+    transform: scale(0.95);
+}
+
+/* This is styling for the page hero section of the product page */
+.page-hero {
+    min-height: 85vh;
+    
+    background-image: url("../img/hero-page-prod.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #fff;
+    padding: 5rem 1rem;
+    
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    flex-direction: column;
+}
+
+/* This styles the page hero text */
+.page-hero h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-shadow:
+    0 0 1px rgba(0, 0, 0, 0.2),
+    0 4px 5px rgba(0, 0, 0, 0.15);
+}
+
+.page-hero h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-weight: normal;
+    text-shadow:
+    0 0 1px rgba(0, 0, 0, 0.2),
+    0 4px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* This is animation for the page hero title(s) */
+.prod-title, .prod-title2, .prod-title3 {
+    opacity: 0;
+    display: inline-block;
+}
+
+/* See animation.css for keyframes */
+.prod-title {
+  animation: fadeInAnimation 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.prod-title2 {
+    animation: fadeInAnimation 1s ease forwards;
+    animation-delay: 1.2s;
+}
+
+.prod-title3 {
+    animation: slideFromRight 1s ease forwards;
+    animation-delay: 2.2s;
+}
+
+/* This styles the grid that displays the products */
+.grid {
+    padding: 3rem 1rem;
+    display: grid;
+    gap: 2rem;
+}
+
+/* This styles the background color of the product section */
+body {
+    background-color: rgb(230, 231, 247);
+}
+
+/* This styles the cards that contain the individual products */
+.card {
+    outline: 3px solid var(--color-primary-dark);
+    position: relative;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    padding-bottom: 1rem;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* This line adds the .animate class (i think thats what it is called) to the card. Basically making the cards fade in when scrolled to. (See product.js for more info) */
+.card.animate {
+    animation: fadeUp 0.8s ease forwards;
+}
+
+/* These lines of code make the different cards have slight delay to make them appear one after the other */
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.6s; }
+.card:nth-child(6) { animation-delay: 0.8s; }
+
+/* This creates a shadow effect when hover over the card */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* This styles the product images that is contained in the card */
+.card-image {
+    outline: 2px solid black;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* This creates a zoom in effect when hovering over the card image */
+.card:hover .card-image {
+    transform: scale(1.05);
+}
+
+/* This styles the product title and description */
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 1rem 1rem 0.3rem;
+}
+
+.card-desc {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0 1rem;
+    line-height: 1.5;
+}
+
+.card .card-desc {
+    margin-top: 0.5rem;
+}
+
+/* This styles the badge that is placed on the cards */
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-accent));
+    color: white;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.z-10 {
+    z-index: 10;
+}
+
+@media (min-width: 480px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.site-footer {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-accent));
+    color: white;
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-container h3 {
+    font-family: "Forum", serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-container p {
+    margin: 0.4rem 0;
+    font-family: "Forum", serif;
+    font-size: 0.95rem;
+}
+
+.footer-right {
+    display: flex;
+    align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-right {
+        align-items: center;
+    }
+}
+
+
+/* Hamburger menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: black;
+    transition: all 0.3s ease;
+}
+
+
+/* Tablet navigation */
+@media (max-width: 768px) {
+
+    header {
+        height: 60px;
+        flex-direction: row;
+    }
+
+    header .logo img {
+        height: 60px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    #navigation {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    #navigation a {
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+        border-top: 1px solid #eee;
+    }
+
+    #navigation.active {
+        max-height: 300px;
+    }
+
+    .page-hero {
+        padding-top: 6rem;
+    }
+}

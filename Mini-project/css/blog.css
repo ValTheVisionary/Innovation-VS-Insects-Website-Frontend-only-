@@ -1,0 +1,353 @@
+:root {
+    /* My Brand Colors */
+    --color-primary-dark: #720404;
+    --color-primary-accent: #a10b0b;
+}
+
+/* This makes sure that there aren't white space on the rim */
+body {
+    margin: 0;
+}
+
+/* This is styling (positioning) for the header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    height: 60px; 
+    padding: 0 2rem; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-sizing: border-box; 
+}
+
+header .logo img {
+    height: 90px; 
+    width: auto;
+
+}
+
+/* This is styling for the navigation links on the header */
+#navigation {
+    display: flex;
+    gap: 1rem; 
+}
+
+#navigation a {
+    text-decoration: none;
+    color: black;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: "Forum", serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#navigation a:hover {
+    background-color: var(--color-primary-dark);
+    color: white;
+}
+
+#navigation a:active {
+    transform: scale(0.95);
+}
+
+/* This is styling for the page hero section of the product page */
+.page-hero {
+    position: relative;
+    min-height: 86.2vh;
+    
+    background-image: url("../img/blogBackground.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  
+    color: #ffffff;
+    padding: 5em 5rem 1rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    text-align: center;
+    flex-direction: column;
+}
+
+/* See contact.css for more info */
+.page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2); 
+    z-index: 1;
+  }
+  
+  .page-hero > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* This is styling for page hero title */
+.page-hero h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-shadow:
+    0 0 1px rgba(0, 0, 0, 0.2),
+    0 4px 5px rgba(0, 0, 0, 0.15);
+    font-family: "Forum", serif;
+}
+
+/* Here begins the animation of page hero title */
+.page-hero h1 {
+    opacity: 0;
+}
+
+.page-hero h1 {
+    animation: fadeInAnimation 1.5s ease forwards;
+    animation-delay: 0.3s;
+}
+
+/* This styles the market section */
+.market-section {
+    padding: 6rem 5rem;
+    background-color: #f8f8f8;
+}
+
+/* This styles the market container */
+.market-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* Here begins the styling of the market table */
+.market-table-wrapper {
+    flex: 1;
+    opacity: 0;
+}
+
+.market-table-wrapper h2 {
+    font-family: "Forum", serif;
+    margin-bottom: 1.5rem;
+}
+
+.market-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.market-table-wrapper th,
+.market-table-wrapper td {
+    padding: 14px;
+    text-align: left;
+}
+
+.market-table-wrapper thead {
+    background: var(--color-primary-dark);
+    color: white;
+}
+
+.market-table-wrapper tbody tr:nth-child(even) {
+    background: #f3f3f3;
+}
+
+.market-table-wrapper tbody tr:hover {
+    background: #eaeaea;
+    transition: 0.3s;
+}
+
+/* Here begins the styling of the video section */
+.video-section {
+    padding: 6rem 5rem;
+    background: white;
+}
+
+.video-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+}
+
+.video-wrapper {
+    flex: 1;
+    opacity: 0;
+}
+
+.video-wrapper video {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* Here begins the styling of the typing text */
+.typing-text {
+    flex: 1;
+}
+
+.typing-text h3 {
+    font-family: "Forum", serif;
+    font-size: 2.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid black;
+    display: inline-block;
+    max-width: 0;
+}
+
+/* Here is the animation of the market and video section + the animation of the typing test */
+.animate-left.active {
+    animation: spinInLeft 1s ease forwards;
+}
+
+.animate-right.active {
+    animation: spinInRight 1s ease forwards;
+}
+
+
+.typing-text.active h3 {
+    animation: typing-blog 2s steps(30, end) forwards, blink 0.8s infinite;
+}
+
+.site-footer {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-accent));
+    color: white;
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-container h3 {
+    font-family: "Forum", serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-container p {
+    margin: 0.4rem 0;
+    font-family: "Forum", serif;
+    font-size: 0.95rem;
+}
+
+.footer-right {
+    display: flex;
+    align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-right {
+        align-items: center;
+    }
+}
+
+/* Mobile/tablet responsiveness */
+
+@media (max-width: 768px) {
+
+  header {
+      height: 60px;
+      padding: 0 1.5rem;
+  }
+
+  header .logo img {
+      height: 60px;
+  }
+
+  .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+  }
+
+  .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: black;
+      transition: all 0.3s ease;
+  }
+
+  #navigation {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background-color: white;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      z-index: 99;
+  }
+
+  #navigation a {
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid #eee;
+  }
+
+  #navigation.active {
+      max-height: 300px; 
+  }
+
+  .page-hero {
+      padding: 6rem 1.5rem 2rem;
+  }
+
+  .market-container {
+      flex-direction: column;
+      gap: 2rem;
+  }
+
+  .video-container {
+      flex-direction: column;
+      gap: 2rem;
+  }
+
+  .typing-text {
+      text-align: center;
+    }
+
+  .typing-text h3 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .market-section,
+  .video-section {
+      padding: 4rem 1.5rem;
+  }
+}
